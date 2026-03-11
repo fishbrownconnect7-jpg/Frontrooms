@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Frontrooms</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+color:white;
+font-family:monospace;
+}
+
+#game{
+position:absolute;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+}
+
+.room{
+position:absolute;
+width:200px;
+height:200px;
+border:2px solid white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:12px;
+opacity:.7;
+}
+
+#player{
+position:absolute;
+width:12px;
+height:12px;
+background:white;
+border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game"></div>
+<div id="player"></div>
+
+<script>
+
+const game = document.getElementById("game")
+const player = document.getElementById("player")
+
+let x = window.innerWidth/2
+let y = window.innerHeight/2
+
+let keys = {}
+
+document.addEventListener("keydown",e=>keys[e.key]=true)
+document.addEventListener("keyup",e=>keys[e.key]=false)
+
+function createRoom(){
+
+let r = document.createElement("div")
+r.className="room"
+
+let rx = Math.random()*window.innerWidth
+let ry = Math.random()*window.innerHeight
+
+r.style.left=rx+"px"
+r.style.top=ry+"px"
+
+let messages=[
+"you were here before",
+"the room remembers",
+"this is not the first loop",
+"someone opened the door",
+"time is folded here",
+"watchers are listening"
+]
+
+r.innerText = messages[Math.floor(Math.random()*messages.length)]
+
+game.appendChild(r)
+
+}
+
+for(let i=0;i<12;i++){
+createRoom()
+}
+
+function update(){
+
+let speed = 2
+
+if(keys["w"]||keys["ArrowUp"]) y-=speed
+if(keys["s"]||keys["ArrowDown"]) y+=speed
+if(keys["a"]||keys["ArrowLeft"]) x-=speed
+if(keys["d"]||keys["ArrowRight"]) x+=speed
+
+player.style.left=x+"px"
+player.style.top=y+"px"
+
+requestAnimationFrame(update)
+
+}
+
+update()
+
+// weird frontrooms glitch events
+
+setInterval(()=>{
+
+if(Math.random()<0.4){
+
+document.body.style.background =
+`hsl(${Math.random()*360},40%,5%)`
+
+}
+
+if(Math.random()<0.3){
+
+createRoom()
+
+}
+
+if(Math.random()<0.2){
+
+document.body.style.transform =
+`scale(${1+Math.random()*0.1})`
+
+setTimeout(()=>{
+
+document.body.style.transform="scale(1)"
+
+},200)
+
+}
+
+},4000)
+
+</script>
+
+</body>
+</html>
